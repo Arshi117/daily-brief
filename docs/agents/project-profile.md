@@ -18,6 +18,7 @@ Facts only, each with its source. Rules live in `AGENTS.md`.
 
 ## Delivery
 - remote: https://github.com/Arshi117/daily-brief, public (source: gh repo create 2026-12-29)
+- Example site, linked from both READMEs: https://daily-brief-demo.pages.dev, public, made from the git-ignored `briefs/demo/`, not updated (source: deploy 2026-12-29)
 - license: MIT (source: LICENSE; owner, 2026-12-29)
 - CI, release: none yet (source: repo tree 2026-12-29)
 
