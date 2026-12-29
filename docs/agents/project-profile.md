@@ -18,7 +18,8 @@ Facts only, each with its source. Rules live in `AGENTS.md`.
 
 ## Delivery
 - remote: https://github.com/Arshi117/daily-brief, public (source: gh repo create 2026-12-29)
-- license, CI, release: none yet (source: repo tree 2026-12-29)
+- license: MIT (source: LICENSE; owner, 2026-12-29)
+- CI, release: none yet (source: repo tree 2026-12-29)
 
 ## Unknowns
 - The guided setup (`references/setup.md`) has not been run from start to finish with a new reader yet (source: owner session 2026-12-29)
