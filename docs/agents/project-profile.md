@@ -13,6 +13,7 @@ Facts only, each with its source. Rules live in `AGENTS.md`.
 
 ## Locations
 - Skill entry: `SKILL.md` at the repo root, or `skills/<name>/SKILL.md` when the repo holds more than the skill; the validator accepts both (source: tools/validate.py)
+- A reader's own briefs, addresses and passwords: `briefs/`, git-ignored and never shared (source: .gitignore)
 - Version: `VERSION`, the same as the top entry in `CHANGELOG.md`
 
 ## Delivery
@@ -20,4 +21,4 @@ Facts only, each with its source. Rules live in `AGENTS.md`.
 - license, CI, release: none yet (source: repo tree 2026-12-29)
 
 ## Unknowns
-- What the skill does: `SKILL.md` is not written yet (source: repo tree 2026-12-29)
+- The guided setup (`references/setup.md`) has not been run from start to finish with a new reader yet (source: owner session 2026-12-29)

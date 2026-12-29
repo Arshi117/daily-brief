@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{ABOUT}}">
+<style>
+{{PALETTE}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+h1,h2,.ask{font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","Microsoft YaHei",serif;font-weight:700;line-height:1.3;text-wrap:balance}
+a{color:var(--link);text-decoration:none}a:hover{opacity:.75}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,4cqi)}
+.wrap{display:grid;grid-template-columns:264px minmax(0,1fr)}
+.page{container-type:inline-size}
+#side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;background:var(--tint);padding:18px 16px;font-size:15px;line-height:1.5}
+#side h2{font:700 16px/1.5 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;margin:0 0 8px;padding-inline:8px}
+#side section+section{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#index{display:grid;gap:2px}
+#index a{display:block;color:var(--ink);padding:8px;border-radius:4px}#index a:hover,#index [aria-current]{background:var(--bg);opacity:1}
+#index small{display:block;font-size:13px;font-weight:700;color:var(--red)}#index .ok span{color:var(--soft)}#index .ok small{color:var(--soft)}
+#fold{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;padding:0 8px;font-weight:700}#fold:hover{background:var(--bg)}
+#fold::after{content:"";width:8px;height:8px;margin-right:4px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}#fold[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#side section+section h2{margin:0;padding:0}#cal{margin-top:8px}
+.month{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:4px;align-items:center}
+.month button{border:0;padding:0;font-size:20px}.month button:hover:not(:disabled){background:var(--bg)}.month button:disabled{opacity:.3;cursor:default}
+#month{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:4px;min-height:40px;width:100%;text-align:center;text-align-last:center}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:8px;text-align:center;font-variant-numeric:tabular-nums}
+#days>*{display:grid;place-items:center;height:34px;border-radius:4px;color:var(--soft)}#days i{font-style:normal;font-size:13px}#days span{opacity:.6}
+#days a{background:var(--bg);color:var(--link);font-weight:700}#days a:hover{opacity:1;outline:2px solid var(--link)}#days [aria-current]{background:var(--btn);color:var(--onbtn)}
+#shade,#shut{display:none}
+@media(min-width:900px){#menu{display:none}}
+@media(min-width:900px) and (min-height:680px){#side{display:flex;flex-direction:column;overflow:hidden}#side section{flex:none}#side section:first-of-type{flex:0 1 auto;display:flex;flex-direction:column;min-height:0}#index{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}#index a{flex:none}}
+@media(max-width:899px){.wrap{display:block}
+#side{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);height:auto;z-index:3;visibility:hidden}.open #side{visibility:visible}
+.open #shade{display:block;position:fixed;inset:0;z-index:2;background:#0009}
+#shut{display:block;margin:0 0 12px auto;background:var(--bg)}#days>*{height:40px}.open{overflow:hidden}}
+.mail{height:14px;background:repeating-linear-gradient(115deg,var(--s1) 0 26px,var(--s0) 26px 44px,var(--s2) 44px 70px,var(--s0) 70px 88px)}
+
+header{background:var(--band);color:var(--on)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-top:22px;font-size:15px}
+.top{align-items:center}.top b{font-size:17px;margin-right:auto}
+.top a{color:var(--on);font-weight:700;display:inline-flex;align-items:center;min-height:44px}.top a[hidden]{display:none}
+#menu{color:var(--on);border-color:var(--on2)}#menu:hover{background:var(--on);border-color:var(--on);color:var(--band)}
+#oops{margin-top:12px;font-weight:700}
+#turn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding-block:14px}#turn a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+button[hidden]{display:none}main>:last-child{border-bottom:1px solid var(--line)}
+h1{font-size:clamp(30px,5cqi,50px);margin:20px 0 10px;max-width:19em}
+.lead{max-width:38em;color:var(--on2)}
+.map{position:relative;margin-top:14px;aspect-ratio:285/134}
+.map[hidden]{display:none}header:has(.map[hidden]){padding-bottom:32px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;color:var(--on);text-decoration:none;font-size:14px;line-height:1.35;white-space:nowrap;min-height:44px;display:flex;flex-direction:column}
+.pin b{font-size:15px}
+.pin.up{transform:translateY(-100%);justify-content:flex-end;padding-bottom:12px}
+.pin.dn{padding-top:12px}
+.pin b,.pin span{background:var(--band);padding:0 5px;width:max-content}
+h2:focus{outline:none}h1 span,h2 span,.ask span{display:inline-block}
+.pin span{color:var(--on2)}
+
+.bar{border-bottom:1px solid var(--line)}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:16px}
+button{font:inherit;font-size:16px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--link)}
+button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--onbtn)}
+#count{margin-left:auto;color:var(--soft);font-size:15px}
+
+article{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 56px;padding-block:44px;border-bottom:1px solid var(--line)}
+article[hidden]{display:none}
+article h2{font-size:clamp(24px,3cqi,33px);margin:2px 0 14px}
+.cat{color:var(--red);font-weight:700;font-size:15px}
+dl{display:grid;gap:12px}
+dl div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px}
+dt{font-weight:700;font-size:15px;line-height:1.98}
+.q dt{color:var(--red)}
+.src{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:18px;font-size:15px}
+.src a{display:inline-flex;align-items:center;min-height:44px}
+.read{font-size:15px;padding:0 14px}
+article.done h2,article.done dl,article.done figure{opacity:.55}
+figure{margin:0;align-self:start;background:var(--tint);padding:22px 24px;border-radius:4px}
+figcaption{font-weight:700;margin-bottom:14px}
+.note{font-size:14px;color:var(--soft);margin-top:12px;line-height:1.6}
+
+.steps{list-style:none;display:grid}
+.steps li{position:relative;padding:0 0 18px 26px;line-height:1.5}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--link)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:5px;top:20px;bottom:-4px;width:2px;background:var(--link);opacity:.45}
+.steps .now::before{background:var(--red)}
+.steps b{display:block}
+.steps span{font-size:15px;color:var(--soft)}
+.toll{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px 12px;align-items:center;margin-top:8px}
+.toll i{display:block;font-style:normal;background:var(--btn);color:var(--onbtn);padding:4px 10px;font-weight:700;border-radius:2px;white-space:nowrap}
+.bars{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px}.bars span{font-size:15px}.bars i{display:block;height:18px;background:var(--link);border-radius:2px;margin-bottom:8px}
+.end p+p{margin-top:10px}
+.facts{list-style:none;display:grid;gap:14px;line-height:1.6}.facts b{display:block}.facts span{font-size:15px;color:var(--soft)}
+code{font-family:Consolas,Menlo,monospace;font-size:.92em;background:var(--tint);padding:2px 6px;border-radius:3px;overflow-wrap:anywhere}
+.more{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-block:32px}.more span{font-size:15px;color:var(--soft)}
+#more{background:var(--btn);border-color:var(--btn);color:var(--onbtn);font-weight:700;padding:0 24px}#more[hidden]{display:none}
+.sub{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nums b{display:block;font-size:38px;line-height:1.1}
+.nums span{font-size:14px;line-height:1.45;display:block;margin-top:6px;color:var(--soft)}
+.ask{font-size:clamp(23px,2.6vw,30px);line-height:1.5}
+
+.end{background:var(--band);color:var(--on);border-top:1px solid var(--line);padding-block:44px}
+.end .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}
+.end h2{font-size:24px;margin-bottom:10px}
+.end a{color:var(--on);font-weight:700}
+.end p{color:var(--on2)}
+.fine{grid-column:1/-1;font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+@container(max-width:760px){
+article,.end .in{grid-template-columns:minmax(0,1fr)}article{padding-block:32px}
+.map{margin-inline:-8px}.pin span{display:none}
+dl div{grid-template-columns:minmax(0,1fr);gap:0}
+#count{margin-left:0;width:100%}
+#date{order:3;width:100%}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@700&display=swap" media="print" onload="this.media='all'">
+</head>
+<body>
+<div class="wrap">
+<aside id="side" aria-label="目录" tabindex="-1">
+<button type="button" id="shut">关闭</button>
+<section><h2 id="which">今日新闻</h2><nav id="index" aria-labelledby="which"></nav></section>
+<section><h2><button type="button" id="fold" aria-expanded="false" aria-controls="cal">往期</button></h2>
+<div id="cal" hidden>
+<div class="month"><button type="button" id="older" aria-label="上个月">‹</button><select id="month" aria-label="选择月份"></select><button type="button" id="newer" aria-label="下个月">›</button></div>
+<div id="days"></div></div></section>
+</aside>
+<div id="shade"></div>
+<div class="page">
+<header>
+<div class="mail"></div>
+<div class="in">
+<div class="top"><b>{{TITLE}}</b><span id="date">{{DATE}}</span><a id="newest" href="#" hidden>回到最新一期</a><button type="button" id="menu" aria-expanded="false" aria-controls="side">目录</button></div>
+<p id="oops" role="alert" hidden>这一期没有打开，请再点一次。</p>
+<h1>{{HEADLINE}}</h1>
+<p class="lead">{{LEAD}}</p>
+{{MAP}}
+</div>
+</header>
+
+<nav class="bar" aria-label="按领域筛选"><div class="in" id="filters">
+{{FILTERS}}
+<span id="count" role="status"></span>
+</div></nav>
+
+<main class="in" data-key="{{KEY}}">
+{{ARTICLES}}
+
+{{MORE}}
+</main>
+<div class="in"><nav id="turn" aria-label="前后两期"></nav></div>
+
+<footer class="end"><div class="in">
+{{FOLLOWUP}}<section><h2>今天的报道来自</h2>
+<p>{{SOURCES}}</p></section>
+<p class="fine">{{CUTOFF}}摘要由 Claude 根据所列报道整理，可能有错。重要的事请点开原文核对。</p>
+</div></footer>
+<div class="mail"></div>
+</div>
+</div>
+
+<script>
+{
+// Land as horizontal strokes: latitude, then [west, east] longitude pairs. Coarse on purpose.
+const land=[[70,-162,-120,-112,-72,-52,-25,20,30,67,155],[65,-166,-88,-75,-63,-51,-40,-21,-15,12,155],[60,-163,-95,-77,-65,6,12,22,155],
+[55,-130,-83,-78,-61,-5,-2,9,12,22,137],[50,-125,-58,-4,0,4,140],[45,-123,-65,0,28,41,49,54,141],[40,-123,-75,-8,-2,14,16,21,23,28,48,55,123,140,141],
+[35,-120,-78,-4,9,37,51,54,119,127,128,134,139],[30,-115,-83,-9,32,36,47,52,121],[25,-111,-99,-13,34,38,49,59,87,91,118],
+[20,-104,-98,-90,-88,-78,-76,-16,37,41,56,74,85,94,105],[15,-93,-85,-16,38,44,50,75,79,99,107,121,121.5],[10,-74,-63,-13,43,77,78,105,106,123,124],
+[5,-77,-53,-8,46,101,102,115,117],[0,-79,-51,10,42,100,103,110,117],[-5,-80,-37,13,38,120,121,135,146],[-10,-77,-38,14,39],[-15,-75,-40,13,39,47,49,127,135,143,144],
+[-20,-69,-42,14,34,45,47,120,147],[-25,-69,-49,16,32,45,46,115,152],[-30,-70,-52,18,30,116,152],[-35,-71,-58,20,23,117,118,137,149]];
+const y=lat=>(72-lat)*1.25,dot=(x,l)=>`<circle cx="${x}" cy="${y(l)}" r="2.3" fill="var(--dot)" stroke="var(--red)" stroke-width="1.5"/>`;
+const $=i=>document.getElementById(i);
+// Newest first. Every issue but the first lives in its own file, <date>.html.
+const issues={{ISSUES}};
+const short=d=>`${+d.slice(5,7)} 月 ${+d.slice(8)} 日`;
+const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));if(Array.isArray(v))return v}catch(e){}return []};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const grab=d=>({date:d.querySelector('.top span').textContent,head:d.querySelector('h1').innerHTML,lead:d.querySelector('.lead').innerHTML,map:d.querySelector('.map')?.innerHTML??'',main:d.querySelector('main').innerHTML,key:d.querySelector('main').dataset.key,end:d.querySelector('.end .in').innerHTML});
+const kept={[issues[0][0]]:grab(document)},btns=[...document.querySelectorAll('[data-f]')],count=$('count');
+let now=issues[0][0],want=now,key,arts,read,opened,cur,month,spy;
+// Sidebar: this issue's stories, then a calendar that stays one month tall however many issues there are.
+const months=[...new Set(issues.map(x=>x[0].slice(0,7)))];
+const make=(tag,text,o={})=>Object.assign(document.createElement(tag),{textContent:text},o);
+const jump=(id,box)=>{if(box.hidden)pick('all');panel(false);const h=box.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});box.scrollIntoView()};
+const index=()=>{
+  const t=new Date(),today=[t.getFullYear(),t.getMonth()+1,t.getDate()].map(n=>String(n).padStart(2,'0')).join('-'),on=$('index').querySelector('[aria-current]')?.dataset.to;
+  $('which').textContent=now===today?'今日新闻':`${short(now)}的新闻`;
+  const rows=arts.filter(a=>!closed(a)).map(a=>[a,a.querySelector('.cat').textContent,a.querySelector('h2').textContent,read.includes(a.id)]);
+  const f=$('followup');if(f)rows.push([f,'后续',f.querySelector('h2').textContent.replace('上期后续：',''),false]);
+  $('index').replaceChildren(...rows.map(([box,cat,title,ok])=>{
+    const a=make('a','',{href:'#'+box.id,className:ok?'ok':''});a.dataset.to=box.id;
+    if(box.id===on)a.setAttribute('aria-current','true');
+    a.append(make('small',ok?cat+' · 已读':cat),make('span',title));
+    a.addEventListener('click',e=>{e.preventDefault();jump(box.id,box)});
+    return a;
+  }));
+};
+const calendar=m=>{
+  month=m;
+  const [yy,mm]=m.split('-').map(Number),i=months.indexOf(m),first=(new Date(yy,mm-1,1).getDay()+6)%7,cells=[...'一二三四五六日'].map(d=>make('i',d));
+  for(let k=0;k<first;k++)cells.push(make('b',''));
+  for(let d=1;d<=new Date(yy,mm,0).getDate();d++){
+    const date=`${m}-${String(d).padStart(2,'0')}`,x=issues.find(x=>x[0]===date);
+    const c=x?make('a',d,{href:'#d-'+date,title:x[1],ariaLabel:`${short(date)}，${x[1]}`}):make('span',d);
+    if(date===now)c.setAttribute('aria-current','page');
+    cells.push(c);
+  }
+  $('days').replaceChildren(...cells);$('month').value=m;$('older').disabled=i===months.length-1;$('newer').disabled=!i;
+};
+
+const closed=a=>a.classList.contains('extra')&&!opened.includes(a.id);
+const fits=a=>cur==='all'||a.dataset.c.split(' ').includes(cur);
+const show=()=>{
+  for(const a of arts){const d=read.includes(a.id),b=a.querySelector('.read');a.classList.toggle('done',d);b.setAttribute('aria-pressed',d);b.textContent=d?'已读':'标为已读'}
+  const on=arts.filter(a=>!closed(a)),n=on.filter(a=>read.includes(a.id)).length;
+  count.textContent=n===on.length?'都读完了':`已读 ${n} / ${on.length}`;
+  index();
+};
+const pick=f=>{
+  cur=f;
+  for(const b of btns)b.setAttribute('aria-pressed',b.dataset.f===f);
+  for(const a of arts)a.hidden=!fits(a)||closed(a);
+  if(!$('more'))return;
+  const k=arts.filter(a=>closed(a)&&fits(a)).length,name=$('f-'+f).textContent;
+  $('more').hidden=!k;
+  $('left').textContent=f==='all'?(k?`还备了 ${k} 篇。只想看某一类，先在上面选分类。`:'这一期备好的都打开了。'):(k?`“${name}”还备了 ${k} 篇。`:`“${name}”这一期没有更多了，可以换个分类看看。`);
+};
+// Wire up whichever issue is on the page.
+const setup=()=>{
+  const svg=$('map');
+  if(svg){
+  let s='';
+  for(const [lat,...r] of land)for(let i=0;i<r.length;i+=2)s+=`M${r[i]+1.5} ${y(lat)}H${Math.max(r[i]+1.6,r[i+1]-1.5)}`;
+  svg.innerHTML=`<path d="${s}" fill="none" stroke="var(--land)" stroke-width="3.3" stroke-linecap="round"/>`
+    +('arc' in svg.dataset?`<path d="M-77 ${y(39)}Q20 -30 116.4 ${y(39.9)}" fill="none" stroke="var(--arc)" stroke-width="1" stroke-dasharray="3 2.4"/>`:'')
+    +svg.dataset.dots.split(' ').map(p=>dot(...p.split(',').map(Number))).join('');
+  }
+  key=kept[now].key;arts=[...document.querySelectorAll('article')];
+  read=load('brief-read-'+key);opened=load('brief-more-'+key);
+  for(const a of arts){
+    const b=document.createElement('button');b.type='button';b.className='read';b.id='read-'+a.id;
+    b.addEventListener('click',()=>{read=read.includes(a.id)?read.filter(x=>x!==a.id):[...read,a.id];save('brief-read-'+key,read);show()});
+    a.querySelector('.src').append(b);
+  }
+  $('more')?.addEventListener('click',()=>{
+    const a=arts.find(a=>closed(a)&&fits(a));if(!a)return;
+    opened=[...opened,a.id];save('brief-more-'+key,opened);
+    pick(cur);show();
+    const h=a.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});a.scrollIntoView({block:'start'});
+  });
+  // Scroll by hand, so the address keeps naming the issue.
+  for(const p of document.querySelectorAll('.pin'))p.addEventListener('click',e=>{e.preventDefault();pick('all');document.querySelector(p.getAttribute('href')).scrollIntoView()});
+  for(const b of btns)b.hidden=b.dataset.f!=='all'&&!arts.some(a=>a.dataset.c.split(' ').includes(b.dataset.f));
+  const i=issues.findIndex(x=>x[0]===now),link=(x,t)=>x?`<a href="#d-${x[0]}">${t(short(x[0]))}</a>`:'<span></span>';
+  $('turn').innerHTML=link(issues[i+1],d=>`← 上一期，${d}`)+link(issues[i-1],d=>`下一期，${d} →`);
+  $('turn').parentElement.hidden=issues.length<2;
+  $('newest').hidden=!i;
+  pick('all');show();calendar(now.slice(0,7));
+  spy?.disconnect();
+  spy=new IntersectionObserver(es=>{for(const e of es)for(const a of $('index').children)if(a.dataset.to===e.target.id)e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')},{rootMargin:'-25% 0px -70% 0px'});
+  for(const a of arts)spy.observe(a);
+};
+// On narrow screens the sidebar is a drawer.
+const panel=on=>{
+  const was=document.documentElement.classList.contains('open');if(on===was)return;
+  document.documentElement.classList.toggle('open',on);$('menu').setAttribute('aria-expanded',on);
+  document.querySelector('.page').inert=on;(on?$('shut'):$('menu')).focus();
+};
+const go=async d=>{
+  want=d;$('oops').hidden=true;
+  if(d===now){panel(false);return}
+  try{
+    if(!kept[d]){
+      const r=await fetch(d+'.html');if(!r.ok)throw r.status;
+      const t=await r.text();
+      // On a locked page, the lock leaves briefOpen behind to decrypt earlier issues.
+      kept[d]=grab(new DOMParser().parseFromString(window.briefOpen?await window.briefOpen(t):t,'text/html'));
+    }
+  }catch(e){if(want===d)$('oops').hidden=false;return}
+  if(want!==d)return;
+  const k=kept[d],h=document.querySelector('h1');now=d;
+  $('date').textContent=k.date;h.innerHTML=k.head;document.querySelector('.lead').innerHTML=k.lead;document.querySelector('.map').innerHTML=k.map;
+  document.querySelector('main').innerHTML=k.main;document.querySelector('.end .in').innerHTML=k.end;
+  panel(false);setup();
+  h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0);
+};
+const route=()=>{const d=location.hash.slice(3);go(issues.some(x=>x[0]===d)?d:issues[0][0])};
+$('newest').href='#d-'+issues[0][0];
+for(const m of months)$('month').append(make('option',`${m.slice(0,4)} 年 ${+m.slice(5)} 月`,{value:m}));
+$('month').addEventListener('change',e=>calendar(e.target.value));
+$('older').addEventListener('click',()=>calendar(months[months.indexOf(month)+1]));
+$('newer').addEventListener('click',()=>calendar(months[months.indexOf(month)-1]));
+$('menu').addEventListener('click',()=>panel(true));
+// The calendar starts folded on every visit.
+$('fold').addEventListener('click',()=>{const on=$('cal').hidden;$('cal').hidden=!on;$('fold').setAttribute('aria-expanded',on);if(on)$('cal').scrollIntoView({block:'nearest'})});
+for(const i of ['shut','shade'])$(i).addEventListener('click',()=>panel(false));
+matchMedia('(min-width:900px)').addEventListener('change',()=>panel(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')panel(false)});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#d-"]');if(!a)return;
+  e.preventDefault();const h=a.getAttribute('href');
+  if(location.hash===h)go(h.slice(3));else location.hash=h;
+});
+for(const b of btns)b.addEventListener('click',()=>pick(b.dataset.f));
+addEventListener('hashchange',route);
+setup();route();
+}
+</script>
+</body>
+</html>
