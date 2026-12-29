@@ -21,7 +21,7 @@ Two files go into `scripts/build_issue.py`.
 
 - `headline`: one string per phrase. Lines break only between phrases, so a word is never split.
 - `arc`: draws the dashed Washington–Beijing line. Use it only when a story is about the two of them.
-- `pins`: 3 to 5 places; leave `pins` and `arc` out if the brief has no map. `to` is the id of a main story, or `followup`. `note` is at most about 8 characters. `up: true` puts the label above the dot; use it when two places are close together.
+- `pins`: 3 to 5 places; leave `pins` and `arc` out if the brief has no map. `to` is the id of a main story, or `followup`. `note` is at most about 8 characters. `up: true` puts the label above the dot; use it when two places are close together, and for a place near the bottom edge (about 25° south or lower), whose label would otherwise cover the topic buttons.
 - `sources`: only the ones used in this issue.
 - `cutoff`: when the reading was done, in the brief's time zone (`clock`), without naming the zone.
 
@@ -50,7 +50,7 @@ One `<article>` per story: main ones first, then the extras, then the follow-up 
 
 ### The labels carry the judgement
 
-Pick 3 or 4 that fit. News: 事实, 为何重要, 双方说法, 还不确定 (with `class="q"`). Opinion or philosophy: 作者观点, 例子, 用在生活里. AI learning: 核心观点, 可以删掉, 应该加上, 今天就试 (always something to try today). Each answer is one or two short sentences in plain Chinese; explain a term the first time.
+Pick 3 or 4 that fit, or 5 in a detailed brief, which adds 背景 and 原因. Keep a label to 5 characters, or it breaks over two lines. News: 事实, 为何重要, 双方说法, 还不确定 (with `class="q"`). Opinion or philosophy: 作者观点, 例子, 用在生活里. AI learning: 核心观点, 可以删掉, 应该加上, 今天就试 (always something to try today). Each answer is one or two short sentences in plain Chinese; explain a term the first time.
 
 ### One figure per story, showing something the text does not
 
@@ -59,7 +59,7 @@ Pick 3 or 4 that fit. News: 事实, 为何重要, 双方说法, 还不确定 (wi
 | What is confirmed or not | `<ul class="facts"><li><b>已核实</b><span>…</span></li></ul>` |
 | Order of events | `<ol class="steps"><li><b>3 月</b><span>…</span></li><li class="now">…</li></ol>` |
 | Shares or comparison | `<div class="bars"><span>用过 AI，58%</span><i style="width:58%"></i></div>` (one scale for all bars) |
-| Up to three key numbers | `<div class="nums"><div><b>16</b><span>…</span></div></div>` |
+| Up to three key numbers, each at most 4 characters with its unit | `<div class="nums"><div><b>16</b><span>…</span></div></div>` |
 | A question to think about | `<p class="ask"><span>…，</span><span>…？</span></p>` |
 
 Add `<p class="note">` under a chart for where the numbers come from and what limits them. Never draw a number that no article gives.

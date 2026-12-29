@@ -22,4 +22,4 @@ Facts only, each with its source. Rules live in `AGENTS.md`.
 - CI, release: none yet (source: repo tree 2026-12-29)
 
 ## Unknowns
-- The guided setup (`references/setup.md`) has not been run from start to finish with a new reader yet (source: owner session 2026-12-29)
+- The guided setup (`references/setup.md`) was run from start to finish once, with the owner as the reader; not yet with someone new to it (source: owner session 2026-12-29)

@@ -19,7 +19,7 @@ Five short rounds: what they want, which sources, how much, how it runs, then a 
 | 用什么语言看？ | 中文简报，中外来源都用（推荐） · 中文简报，只用中文来源 · 英文简报 |
 | 有什么不想要的？(multi-select) | 付费文章 · 社交媒体 · 公司自家宣传 · 政府出资的媒体 |
 
-If the topic is broad or typed in, follow up once in chat about focus: regions, industries, companies, people or words to watch, and anything they already see enough of.
+If the topic is broad or typed in, follow up once about focus: regions, industries, companies, people or words to watch, and anything they already see enough of. If they already have a brief on similar topics, ask in the same dialog how the two divide the work, such as one for the day's events and one for the background; save the answer in `brief.md`, so that they do not get the same stories twice.
 
 Tell them plainly if an answer costs something. Ruling out government-funded media, for example, also removes the BBC World Service, DW and Al Jazeera.
 
@@ -30,12 +30,12 @@ This is a discussion, not a form. Settle one topic's sources before opening the 
 For each topic:
 
 1. **Find about 10 candidates** for this topic, plus any the reader names. Mix countries, owners and leanings, so that one side's account is never the only one. For a narrow subject, include the primary sources: regulators, journals, project or company blogs.
-2. **Test each one now**: the front page loads, and two or three recent articles can be read to the end under the reader's rules. Drop what fails, so the table may be shorter than 10; do not pad it. Never go around a paywall or a bot check.
-3. **Show a table in chat**: name with link, what it is good for, who funds it or which way it leans, language. Mark the 3 to 5 you would keep and say why. A source already approved for an earlier topic goes at the top as "已选，可兼用", with its section for this topic; it needs no second discussion unless the reader wants one. Below the table, say what the choice is weak on.
+2. **Test each one now**: the front page loads, and two or three recent articles can be read to the end under the reader's rules. `scripts/test_sources.py` does this for a whole list at once. Drop what fails, so the table may be shorter than 10; do not pad it. Never go around a paywall or a bot check.
+3. **Show a table in chat**, for every topic and before the dialog opens; names inside a question give the reader nothing to judge by. Columns: name with link, what it is good for, who funds it or which way it leans, language. Mark the 3 to 5 you would keep and say why. A source already approved for an earlier topic goes at the top as "已选，可兼用", with its section for this topic; it needs no second discussion unless the reader wants one. Below the table, say what the choice is weak on.
 4. **Then ask**, naming the topic: 用推荐的这几家（推荐） · 全部都要 · 我来增减 · 换个方向重新找. Repeat for what changed until they say yes. Sources they reject are dropped without argument; if that leaves a side uncovered, say so once.
 5. **Confirm and move on**: one line with what was settled, then the next topic: "国际时事定好了：A、B、C。接下来定财经商业（2/3）". Look up the next topic's candidates only now, since the last answers show the reader's taste.
 
-After the last topic, show the whole list grouped by topic and ask: 就这些（推荐） · 再改改. If the reader says "剩下的你定" on the way, take your recommendation for the remaining topics and show those in this final list too.
+**Gate before round 3.** After the last topic, write the whole list in chat, grouped by topic, one row per source: name with link, what it is good for, who funds it or which way it leans. Do not open the next dialog until that list is in the chat; counts such as "国际 9 家" do not pass. Check it against the topics: if one never got its table in step 3, say so and add the candidates that were left out, so that the reader can still choose them. Then ask only this question, not together with round 3: 就这些（推荐） · 再改改. If the reader says "剩下的你定" on the way, take your recommendation for the remaining topics and show those in this final list too.
 
 Keep 3 to 5 sources a topic, and about 6 or more in all: with fewer, major stories get missed. The first brief missed one with four sources and caught it with a dozen. Past about 20 in all, each issue takes noticeably longer to make; say so if they choose that many.
 
@@ -60,7 +60,7 @@ Spare stories are read and checked like the main ones, so ten of them roughly tr
 | 简报叫什么名字？ | two or three names suggested from the topics |
 
 - **Website, private or public**: ask for the address name, and for a private one the password, straight away. Read [website.md](website.md) for those questions, the account check, and recording the address and password.
-- Automatic updating: ask at what time, and say before they choose that a local scheduled task runs only while the computer is on and the app is open. Create it only after the sample is approved, at the time they give, with a prompt that names this skill and the brief and points to "When a scheduled task runs it" in SKILL.md. Record its ID in `brief.md`, then run it once so that the reader can approve the tools it needs.
+- Automatic updating: ask at what time, and say before they choose that a local scheduled task runs only while the computer is on and the app is open. Create it only after the sample is approved, at the time they give, with a prompt that names this skill and the brief and points to "When a scheduled task runs it" in SKILL.md. Record its ID in `brief.md`, then run it once so that the reader can approve the tools it needs. If today's issue is already online, that run would stop at once and prove nothing: say that the first real run is the next day's, and offer to look at it then.
 - In chat only: skip the website and the build. Send the same content as a message, with links.
 
 ## Round 5: confirm, choose the look, then a real sample
