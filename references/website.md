@@ -1,6 +1,6 @@
 # The website, its password and the record
 
-Each brief with a page is an ordinary website of its own at `https://<name>.pages.dev`, hosted free on Cloudflare Pages. Do not publish a brief as a Claude artifact: readers should be able to open it in any browser, without a Claude account.
+Each brief with a page is an ordinary website of its own at `https://<name>.pages.dev`, hosted free on Cloudflare Pages. Do not publish a brief as a page inside an AI product, such as a Claude artifact: readers should be able to open it in any browser, without an account.
 
 ## Asking (setup, round 4)
 

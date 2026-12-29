@@ -14,5 +14,15 @@ more="$out/extras.html"
 sed 's#</head>#<style>article,header,.bar{display:none!important}article[hidden]{display:grid!important}</style></head>#' "$page" > "$more"
 rest="$out/rest.html"
 sed 's#</head>#<style>header,.bar,article:nth-of-type(-n+3){display:none!important}</style></head>#' "$page" > "$rest"
-shot desktop 1200,3600 & shot rest 1200,3600 "$rest" & shot rest-phone 500,4600 "$rest" & shot phone 500,4600 & shot extras 1200,3600 "$more" & shot extras-phone 500,4600 "$more" & wait
+names="desktop phone rest rest-phone extras extras-phone"
+for n in $names; do rm -f "$out/$n.png"; done
+# Six browsers starting at once sometimes lose one, so take the missing pictures again.
+need() { [ -s "$out/$1.png" ] || shot "$@"; }
+for try in 1 2; do
+  need desktop 1200,3600 & need phone 500,4600 &
+  need rest 1200,3600 "$rest" & need rest-phone 500,4600 "$rest" &
+  need extras 1200,3600 "$more" & need extras-phone 500,4600 "$more" & wait
+done
 rm "$more" "$rest"; ls "$out"/*.png
+for n in $names; do [ -s "$out/$n.png" ] || { echo "Missing picture: $n.png"; bad=1; }; done
+exit "${bad:-0}"

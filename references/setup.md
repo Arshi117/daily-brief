@@ -4,7 +4,7 @@ Five short rounds: what they want, which sources, how much, how it runs, then a 
 
 ## How to ask
 
-- Use the question dialog (`AskUserQuestion`): up to 4 questions a round, 2 to 4 options each. It adds "Other" by itself, where the reader types their own answer, so do not add one. Without that tool, ask the same questions in chat as numbered options and say they can write their own.
+- With a question dialog (`AskUserQuestion` in Claude Code): up to 4 questions a round, 2 to 4 options each. That one adds "Other" by itself, where the reader types their own answer, so do not add one. Without a dialog, ask the same questions in chat as numbered options, say they can write their own, and wait for the answer. "Dialog" below means either.
 - Ask in the reader's language. Keep each option to a few plain words, with one line on what it means for them. Put the recommended option first, marked "（推荐）".
 - Skip every question the reader has already answered, including in the request that started this. "每天五条财经新闻" settles topic and number.
 - Use a typed answer as it stands. If it is unclear, ask one follow-up in chat rather than another dialog.
@@ -60,7 +60,7 @@ Spare stories are read and checked like the main ones, so ten of them roughly tr
 | 简报叫什么名字？ | two or three names suggested from the topics |
 
 - **Website, private or public**: ask for the address name, and for a private one the password, straight away. Read [website.md](website.md) for those questions, the account check, and recording the address and password.
-- Automatic updating: ask at what time, and say before they choose that a local scheduled task runs only while the computer is on and the app is open. Create it only after the sample is approved, at the time they give, with a prompt that names this skill and the brief and points to "When a scheduled task runs it" in SKILL.md. Record its ID in `brief.md`, then run it once so that the reader can approve the tools it needs. If today's issue is already online, that run would stop at once and prove nothing: say that the first real run is the next day's, and offer to look at it then.
+- Automatic updating: offer it only if your tool can run a prompt on a schedule; otherwise say that this brief is updated on request and leave the question out. Ask at what time, and say before they choose that a local scheduled task runs only while the computer is on and, in most tools, the app is open. Create it only after the sample is approved, at the time they give, with a prompt that names this skill and the brief and points to "When a scheduled task runs it" in SKILL.md. Record its ID and the tool that runs it in `brief.md`, then run it once so that the reader can approve the tools it needs. If today's issue is already online, that run would stop at once and prove nothing: say that the first real run is the next day's, and offer to look at it then.
 - In chat only: skip the website and the build. Send the same content as a message, with links.
 
 ## Round 5: confirm, choose the look, then a real sample
@@ -74,10 +74,10 @@ Spare stories are read and checked like the main ones, so ten of them roughly tr
 3. **Save** the settings (below).
 4. **Make one real issue** from today's news, following "Make an issue" in SKILL.md up to and including the browser check. Fix what the check finds first, so that the reader does not see a broken page.
 5. **Open the sample in the browser for them.** Nothing is online yet:
-   - Serve `briefs/<id>/pages/` on this computer: an entry in the session folder's `.claude/launch.json` that runs `python -m http.server <port> --bind 127.0.0.1 --directory <that folder>`, then `preview_start` with its name. Do not open the file itself; past issues would not load.
-   - Bring the browser pane to the front (`show_pane`, pane `preview`) with the page at the top and at the pane's own size. Clear read marks and opened extras left by the check (`localStorage.clear()`, then reload).
-   - Tell them it is open on the right, and what to try: the topic filters, "标为已读", "再看一篇", "往期". If they are on another device or there is no browser pane, send the pictures from `scripts/shots.sh` instead.
-6. **Ask what they think**, only after the page is open: 很好，就这样 · 内容要调整 · 样子要调整. A real page brings out more than any question does, so expect a change or two. After each change, build again, reload the open page and ask again. When they are happy, stop the server and remove the entry.
+   - Serve `briefs/<id>/pages/` on this computer with `python -m http.server <port> --bind 127.0.0.1 --directory <that folder>`, in the background. In Claude Code, put that command in an entry in the session folder's `.claude/launch.json` and call `preview_start` with its name. Do not open the file itself; past issues would not load.
+   - Show the page, from the top: in Claude Code bring the browser pane to the front (`show_pane`, pane `preview`) at its own size; elsewhere open `http://127.0.0.1:<port>/` in your browser tool, or give the reader that link to open. If you checked it in the same browser, clear the read marks and opened extras that left behind (`localStorage.clear()`, then reload).
+   - Tell them where it is open, and what to try: the topic filters, "标为已读", "再看一篇", "往期". If they are on another device or cannot open the link, send the pictures from `scripts/shots.sh` instead.
+6. **Ask what they think**, only after the page is open: 很好，就这样 · 内容要调整 · 样子要调整. A real page brings out more than any question does, so expect a change or two. After each change, build again, reload the open page and ask again. When they are happy, stop the server and remove the entry, if you made one.
 7. **Create the website**: run the privacy check, then create, pack, deploy and verify as in [website.md](website.md), and record the address in `briefs/access.md`. Open the live address in the browser too, so that they can type the password themselves.
 8. **Close** with the link, where `briefs/access.md` is (never print a password), and how to use the brief: what to say for the next issue, to change a setting, or to add a source.
 

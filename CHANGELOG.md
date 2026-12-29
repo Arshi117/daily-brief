@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 - 2026-12-29
+
+- Make the skill independent of one agent tool, because people who use Codex or Gemini CLI want it too: `SKILL.md` says what to use when a tool has no question dialog, browser, scheduler or scratch folder, and the Claude Code steps stay as one case.
+- READMEs: install and start in Claude Code, Codex and Gemini CLI, and say plainly that only Claude Code on Windows has been tested.
+- `shots.sh` takes a missing picture again and fails if one is still missing; before, it could leave one out without saying so.
+
 ## 0.3.0 - 2026-12-29
 
 - Add `scripts/test_sources.py`, which tests a list of candidate sources at once.

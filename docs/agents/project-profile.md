@@ -24,3 +24,4 @@ Facts only, each with its source. Rules live in `AGENTS.md`.
 
 ## Unknowns
 - The guided setup (`references/setup.md`) was run from start to finish once, with the owner as the reader; not yet with someone new to it (source: owner session 2026-12-29)
+- Never run in Codex or Gemini CLI; their skill folder `~/.agents/skills` comes from their docs (source: developers.openai.com/codex/skills, geminicli.com/docs/cli/skills, read 2026-12-29)
