@@ -62,6 +62,7 @@ git -C "$HOME/.claude/skills/daily-brief" pull
 
 - Nothing goes online until you have approved a sample.
 - **Your site's address and password are in `briefs/access.md`, inside the skill's folder.** Look there if you forget them. The password is in plain text, so do not share or upload this file.
+- **The sources you chose are in `briefs/<brief>/brief.md`**, with your other decisions; each brief has its own folder. To add or drop one, just tell the AI.
 - Past issues are in `briefs/` too. Copy that folder somewhere safe before you delete the skill.
 - Summaries can be wrong. Read the original before you rely on one.
 - **Tested only in Claude Code on Windows so far.** It is written to work in other tools too, but nobody has tried it there yet. If you do, please [open an issue](https://github.com/Arshi117/daily-brief/issues) and say how it went.

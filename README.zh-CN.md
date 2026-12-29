@@ -62,6 +62,7 @@ git -C "$HOME/.claude/skills/daily-brief" pull
 
 - 你认可样刊之前，什么都不会放到网上。
 - **网站的网址和密码都记在 skill 文件夹里的 `briefs/access.md`**，忘了就打开它看。密码是明文，不要分享或上传这个文件。
+- **选定的来源记在 `briefs/<简报>/brief.md` 里**，你做过的其他决定也在，每份简报各有一个文件夹。想增减来源，直接跟 AI 说就行。
 - 往期也在 `briefs/` 文件夹里，删掉这个 skill 之前，先把它复制到别处。
 - 摘要可能有错，重要的事请看原文。
 - **目前只在 Windows 的 Claude Code 上试过。** 写法上已经兼顾其他工具，但还没有人实际跑过。你试了的话，欢迎[提个 Issue](https://github.com/Arshi117/daily-brief/issues) 说说结果。
