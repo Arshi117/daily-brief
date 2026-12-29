@@ -2,7 +2,9 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-An Agent Skill that makes you a personal news brief: a few stories a day on the subjects you choose, from sources you approve. Every story is written from articles read in full, and says what is confirmed, what is disputed and what nobody knows yet.
+**Want to follow the news, but not sure which sites to visit or which stories to read?** This Agent Skill builds you a news website of your own that does the finding for you.
+
+Say what you want to follow. It suggests reliable sources, and you decide which to keep. From then on it searches those sites for stories worth reading, reads and cross-checks them, and puts them on your site. Each one has a short summary to help you decide, and links that take you to the full report on the original site.
 
 **[See the example site](https://daily-brief-demo.pages.dev)** (two issues of real news, in Chinese, no longer updated)
 
@@ -10,8 +12,9 @@ An Agent Skill that makes you a personal news brief: a few stories a day on the 
 
 ## What you get
 
-- **Sources you agreed to.** Setup tests each candidate, shows who funds it, and asks you topic by topic.
-- **Checked stories.** Major news needs two independent sources. Where accounts differ, you see both.
+- **The right sites to read.** For each topic it suggests sources it has tested, says what each is good for and who funds it, and you choose.
+- **One click to the original.** Every story links to the reports it came from. The summary only helps you decide whether to read on.
+- **Checked stories.** Major news needs two independent sources. Each story says what is confirmed, what is disputed and what nobody knows yet.
 - **A page of your own.** Topic filters, read marks, spare stories, a calendar of past issues, and three looks.
 - **Private or public.** A website with a password, an open website, or just a message in the chat.
 - **Updated when you ask**, or by itself every morning.
