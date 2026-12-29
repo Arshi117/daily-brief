@@ -1,0 +1,34 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+*.swp
+*~
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# The owner's own settings and run logs: never shared
+local/
+
+# Caches and temporary files
+node_modules/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+tmp/
+
+# Task worktrees made by the Claude app
+.claude/worktrees/
+
+# Personal briefs, and the passwords in briefs/access.md, stay on this computer.
+briefs/
