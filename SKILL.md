@@ -57,7 +57,7 @@ Nobody is there to answer, so ask nothing and use no question dialog. The reader
 
 - Today's issue already exists: stop and say so.
 - A source that fails is skipped. If fewer than 3 good main stories can be read in full and checked, publish none and say why: a missing issue is better than a weak one.
-- For step 8, run `bash scripts/shots.sh <skill folder>/briefs/<id> <scratch folder>/shots` and look at all six pictures, to the bottom.
+- For step 8, run `bash scripts/shots.sh <skill folder>/briefs/<id> <scratch folder>/shots` and look at every picture it lists, to the bottom.
 - Anything that would need a decision (private information in the text, a password or address missing, a check or deploy that fails twice) means: do not deploy, leave the live site as it is, and report it.
 - Never change sources, settings, the password, who can read the site, or this skill.
 

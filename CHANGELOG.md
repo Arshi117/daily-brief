@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 - 2027-01-01
+
+- `shots.sh` takes as many pictures as the issue needs, four stories at a time. Before, an issue of ten main stories and ten extras was cut off at the bottom of the picture, so an unattended run would not have seen the rest.
+- `shots.sh` accepts a relative output folder; before, no picture was saved and the run failed.
+- `shots.sh` runs three browsers at a time instead of six, which slowed each other down and lost pictures.
+
 ## 0.4.0 - 2026-12-29
 
 - Make the skill independent of one agent tool, because people who use Codex or Gemini CLI want it too: `SKILL.md` says what to use when a tool has no question dialog, browser, scheduler or scratch folder, and the Claude Code steps stay as one case.
